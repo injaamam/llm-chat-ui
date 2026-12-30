@@ -123,7 +123,7 @@ function App() {
         <div className="scroll-area" ref={scrollArea} onScroll={handleScroll}>
           {isEmpty ? (
             <h1 className="greeting">
-              <img src="/logo.svg" alt="" />
+              <img src="/logo-2.svg" alt="" />
               How can I help you today?
             </h1>
           ) : (

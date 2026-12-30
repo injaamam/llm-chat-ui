@@ -1,18 +1,19 @@
-/* light-dark(light, dark) follows the computer's theme */
+/* Dark theme: only grays and off-white. Red is just for errors. */
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#faf9f5, #262624);
-  --sidebar: light-dark(#f3f1ea, #1f1e1d);
-  --surface: light-dark(#ffffff, #30302e);
-  --bubble: light-dark(#eeebe2, #141413);
-  --hover: light-dark(#e8e5da, #343331);
-  --border: light-dark(#dedacd, #45443f);
-  --text: light-dark(#1f1e1b, #f3f1ea);
-  --muted: light-dark(#6b6860, #aaa79d);
-  --accent: light-dark(#5548cf, #6d62e0);
-  --error: light-dark(#c62828, #ff8a80);
-  --sans: system-ui, sans-serif;
-  --serif: Georgia, 'Noto Serif', 'Liberation Serif', serif;
+  color-scheme: dark;
+  --bg: #252525;
+  --sidebar: #1c1c1c;
+  --surface: #303030;
+  --bubble: #383838;
+  --hover: #333333;
+  --border: #444444;
+  --text: #ededed;
+  --muted: #aaaaaa;
+  --accent: #ededed;
+  --on-accent: #1c1c1c;
+  --link: #ffffff;
+  --error: #ff8a80;
+  --font: Georgia, 'Noto Serif', 'Liberation Serif', serif;
 }
 
 * {
@@ -23,7 +24,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.6 var(--sans);
+  font: 16px/1.6 var(--font);
 }
 
 button,
@@ -96,7 +97,7 @@ svg {
   gap: 8px;
   height: 36px;
   margin: 0 0 16px 44px;
-  font: 600 20px var(--serif);
+  font: 600 20px var(--font);
 }
 
 .brand img {
@@ -123,7 +124,7 @@ svg {
   padding: 2px;
   border-radius: 50%;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .new-chat:hover,
@@ -185,13 +186,13 @@ svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
   margin: 0 20px 28px;
-  font: 400 clamp(26px, 4vw, 38px) / 1.2 var(--serif);
+  font: 400 clamp(24px, 3.4vw, 33px) / 1.2 var(--font);
 }
 
 .greeting img {
-  width: 46px;
+  width: 34px;
 }
 
 .messages,
@@ -222,7 +223,6 @@ svg {
 
 .reply {
   min-width: 0;
-  font-family: var(--serif);
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
@@ -242,7 +242,7 @@ svg {
 }
 
 .reply a {
-  color: var(--accent);
+  color: var(--link);
 }
 
 .reply code {
@@ -283,7 +283,7 @@ svg {
 .thoughts,
 .waiting {
   color: var(--muted);
-  font: 14px/1.6 var(--sans);
+  font: 14px/1.6 var(--font);
 }
 
 .thoughts {
@@ -352,7 +352,7 @@ svg {
   padding: 0;
   border-radius: 10px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .send:disabled {

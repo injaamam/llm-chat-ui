@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2145"/><stop offset="1" stop-color="#0b0e22"/></linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d0ff"/></linearGradient>
+    <linearGradient id="planet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#ff6b57"/></linearGradient>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"/>
+      <circle cx="35.7" cy="28.3" r="14.4"/>
+      <circle cx="47.2" cy="16.8" r="9.6"/>
+    </mask>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <path d="M13.92 40.16A20.5 20.5 0 1 1 24.82 50.5C20.8 49.2 16.5 53.8 10.4 54.5C8.8 54.6 8.6 53.6 9.6 52.5C13 49 16 44.6 13.92 40.16Z" fill="url(#mark)" mask="url(#cut)"/>
+  <circle cx="47.2" cy="16.8" r="6.3" fill="url(#planet)"/>
+</svg>

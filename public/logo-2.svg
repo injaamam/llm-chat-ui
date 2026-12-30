@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    /* off-white on dark pages, dark on light pages */
+    svg { color: #17201c; }
+    @media (prefers-color-scheme: dark) { svg { color: #e2dfd6; } }
+  </style>
+  <circle cx="16" cy="16" r="3.2" fill="currentColor"/>
+  <path d="M16 3.5a12.5 12.5 0 0 1 0 25M16 8.5a7.5 7.5 0 0 1 0 15" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M16 28.5a12.5 12.5 0 0 1 0-25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.35"/>
+</svg>

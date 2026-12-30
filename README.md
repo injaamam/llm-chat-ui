@@ -4,7 +4,7 @@ SpaceAI: a simple React chat interface for large language models running on [Oll
 
 <img src="screenshot.png" alt="LLM Chat UI" width="800">
 
-**Status:** the chat is ready to use. It streams replies, shows the model's thinking, and has a New chat button, a list of recent chats, a Stop button, error messages, and light and dark themes. Chats are not saved, so refreshing the page clears them.
+**Status:** the chat is ready to use. It streams replies, shows the model's thinking, and has a New chat button, a list of recent chats, a Stop button, error messages, and a dark theme. Chats are not saved, so refreshing the page clears them.
 
 ## Run it
 
