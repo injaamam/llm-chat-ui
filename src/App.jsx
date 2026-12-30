@@ -1,27 +1,19 @@
 import { useState } from 'react'
-import { API_URL, MODEL } from './config.js'
+import { streamChat } from './chat.js'
 
 function App() {
   const [input, setInput] = useState('')
+  const [thinking, setThinking] = useState('')
   const [reply, setReply] = useState('')
 
   async function sendMessage() {
-    setReply('Waiting for reply...')
+    setThinking('')
+    setReply('')
 
-    const response = await fetch(API_URL, {
-      method: 'POST',
-      body: JSON.stringify({
-        model: MODEL,
-        stream: false,
-        messages: [
-          { role: 'system', content: 'Answer in short.' },
-          { role: 'user', content: input },
-        ],
-      }),
+    await streamChat(input, (part) => {
+      if (part.thinking) setThinking((old) => old + part.thinking)
+      if (part.content) setReply((old) => old + part.content)
     })
-
-    const data = await response.json()
-    setReply(data.message.content)
   }
 
   return (
@@ -34,7 +26,8 @@ function App() {
         onChange={(event) => setInput(event.target.value)}
       />
       <button type="button" onClick={sendMessage}>Send</button>
-      <p>{reply}</p>
+      <p>Thinking: {thinking}</p>
+      <p>Answer: {reply}</p>
     </>
   )
 }
