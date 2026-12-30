@@ -19,7 +19,7 @@ function Sidebar({ open, chats, activeId, onToggle, onNewChat, onOpenChat }) {
           <div className="backdrop" onClick={onToggle} />
           <aside className="sidebar">
             <div className="brand">
-              <img src="/logo-2.svg" alt="" />
+              <img src="/logo-pulsar.svg" alt="" />
               SpaceAI
             </div>
             <button type="button" className="new-chat" onClick={onNewChat}>

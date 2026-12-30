@@ -1,16 +1,34 @@
 # LLM Chat UI
 
-SpaceAI: a simple React chat interface for large language models running on [Ollama](https://ollama.com).
+A chat interface for large language models (LLMs), built with React.
 
-<img src="screenshot.png" alt="LLM Chat UI" width="800">
+**Features:**
 
-**Status:** the chat is ready to use. It streams replies, shows the model's thinking, and has a New chat button, a list of recent chats, a Stop button, error messages, and a dark theme. Chats are not saved, so refreshing the page clears them.
+- Streams replies as the model writes them, with a Stop button
+- Shows the model's thinking
+- Formats replies (lists, tables, code), with copy buttons
+- New chat button and a list of recent chats
+
+**Note:** there is no database yet. Chats stay only in the open page, so refreshing or closing it clears them.
+
+## Architecture
+
+```text
+React page  →  Ollama API (127.0.0.1:11434/api/chat)  →  Qwen3
+            ←  reply comes back piece by piece         ←
+```
+
+- **React page:** shows the chat and sends the whole conversation with every message.
+- **Ollama:** runs the model on your computer and passes messages to it.
+- **Qwen3:** the model that writes the reply.
+
+To use another LLM API, change `src/config.js` and `src/api/chat.js`. The rest of the UI stays almost the same.
 
 ## Run it
 
 You need [Node.js](https://nodejs.org) and [Ollama](https://ollama.com/download).
 
-**1. Start Ollama** (skip this if it is already running):
+**1. Start Ollama** :
 
 ```bash
 ollama serve
@@ -39,13 +57,31 @@ npm run dev
 
 Then open http://localhost:5173.
 
-## Architecture
+## Folder structure
 
 ```text
-React page  →  Ollama API (127.0.0.1:11434/api/chat)  →  Qwen3
-            ←  reply comes back piece by piece         ←
+llm-chat-ui/
+├── index.html                 the HTML page that loads the app
+├── public/
+│   └── logo-pulsar.svg        logo used in the app and browser tab
+└── src/
+    ├── main.jsx               starts the app
+    ├── App.jsx                main page, holds the chats
+    ├── App.css                colors and styling
+    ├── config.js              model name and API address
+    ├── api/
+    │   └── chat.js            sends messages to the model's API and reads the reply
+    └── components/
+        ├── Sidebar.jsx        New chat button and recent chats
+        ├── Message.jsx        one message, with the model's thoughts
+        ├── Composer.jsx       message box with Send and Stop
+        ├── CodeBlock.jsx      code in a reply, with a copy button
+        ├── CopyButton.jsx     copies a reply or code
+        └── ThinkingLogo.jsx   animated logo while the model thinks
 ```
 
-- **React page:** shows the chat and sends the whole conversation with every message.
-- **Ollama:** runs the model on your computer and passes messages to it.
-- **Qwen3:** the model that writes the reply.
+## Screenshot
+
+<p align="center">
+  <img src="screenshot.png" alt="LLM Chat UI" width="1000">
+</p>

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { streamChat } from './chat.js'
-import Sidebar from './Sidebar.jsx'
-import Message from './Message.jsx'
-import Composer from './Composer.jsx'
+import { streamChat } from './api/chat.js'
+import Sidebar from './components/Sidebar.jsx'
+import Message from './components/Message.jsx'
+import Composer from './components/Composer.jsx'
 
 let nextId = 1
 
@@ -123,7 +123,7 @@ function App() {
         <div className="scroll-area" ref={scrollArea} onScroll={handleScroll}>
           {isEmpty ? (
             <h1 className="greeting">
-              <img src="/logo-2.svg" alt="" />
+              <img src="/logo-pulsar.svg" alt="" />
               How can I help you today?
             </h1>
           ) : (

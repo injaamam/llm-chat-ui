@@ -1,4 +1,4 @@
-import { API_URL, MODEL } from './config.js'
+import { API_URL, MODEL } from '../config.js'
 
 // Sends the whole chat history and calls onPart for every piece of the reply.
 // signal lets the Stop button cancel the request.
