@@ -7,6 +7,7 @@
   --bubble: #383838;
   --hover: #333333;
   --border: #444444;
+  --border-focus: #5c5c5c;
   --text: #ededed;
   --muted: #aaaaaa;
   --accent: #ededed;
@@ -291,8 +292,29 @@ svg {
 }
 
 .thoughts summary {
+  display: flex; /* also hides the browser's default triangle */
+  align-items: center;
+  gap: 6px;
   width: fit-content;
   cursor: pointer;
+}
+
+.thoughts summary::-webkit-details-marker {
+  display: none; /* the same for older Safari */
+}
+
+.thoughts summary:hover {
+  color: var(--text);
+}
+
+.arrow {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.thoughts[open] .arrow {
+  transform: rotate(90deg);
 }
 
 .thoughts p {
@@ -302,14 +324,91 @@ svg {
   white-space: pre-wrap;
 }
 
-.pulse {
-  animation: pulse 1.6s ease-in-out infinite;
+.waiting {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-@keyframes pulse {
-  50% {
-    opacity: 0.45;
+.thinking-logo {
+  width: 24px;
+  height: 24px;
+  color: var(--text);
+}
+
+.thinking-logo circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+.signal {
+  animation: signal 1.8s ease-in-out infinite;
+}
+
+.signal:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.signal:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+@keyframes signal {
+  0%,
+  70%,
+  100% {
+    opacity: 0.25;
   }
+
+  30% {
+    opacity: 1;
+  }
+}
+
+/* Copy buttons */
+.copy-button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.copy-button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.copy-button svg {
+  width: 17px;
+  height: 17px;
+}
+
+.reply > .copy-button {
+  margin: -6px 0 0 -8px;
+}
+
+.code-block {
+  position: relative;
+  margin: 1em 0;
+}
+
+.code-block pre {
+  margin: 0;
+  padding-right: 52px;
+}
+
+.code-block .copy-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--surface);
+}
+
+.code-block .copy-button:hover {
+  background: var(--border);
 }
 
 /* Message box */
@@ -325,7 +424,7 @@ svg {
 }
 
 .composer:focus-within {
-  border-color: var(--muted);
+  border-color: var(--border-focus);
 }
 
 .composer textarea {
@@ -402,7 +501,11 @@ svg {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pulse {
+  .signal {
     animation: none;
+  }
+
+  .arrow {
+    transition: none;
   }
 }
