@@ -1,7 +1,7 @@
 import { API_URL, MODEL } from './config.js'
 
-// Sends one message and calls onPart for every piece of the reply.
-export async function streamChat(text, onPart) {
+// Sends the whole chat history and calls onPart for every piece of the reply.
+export async function streamChat(history, onPart) {
   const response = await fetch(API_URL, {
     method: 'POST',
     body: JSON.stringify({
@@ -9,7 +9,7 @@ export async function streamChat(text, onPart) {
       stream: true,
       messages: [
         { role: 'system', content: 'Answer in short.' },
-        { role: 'user', content: text },
+        ...history,
       ],
     }),
   })
