@@ -1,10 +1,10 @@
 # LLM Chat UI
 
-A simple React chat interface for large language models running on [Ollama](https://ollama.com).
+SpaceAI: a simple React chat interface for large language models running on [Ollama](https://ollama.com).
 
 <img src="screenshot.png" alt="LLM Chat UI" width="800">
 
-**Status:** the basic chat works. It streams replies, shows the model's thinking, remembers the conversation until you refresh the page, and has a Stop button and error messages. It has no visual styling yet.
+**Status:** the chat is ready to use. It streams replies, shows the model's thinking, and has a New chat button, a list of recent chats, a Stop button, error messages, and light and dark themes. Chats are not saved, so refreshing the page clears them.
 
 ## Run it
 

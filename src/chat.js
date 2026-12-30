@@ -11,7 +11,7 @@ export async function streamChat(history, onPart, signal) {
       stream: true,
       messages: [
         { role: 'system', content: 'Answer in short.' },
-        ...history,
+        ...history.map(({ role, content }) => ({ role, content })),
       ],
     }),
   })
